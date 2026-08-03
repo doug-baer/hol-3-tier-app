@@ -3,7 +3,7 @@ server {
     listen 443 ssl;
     http2 on;
 
-    server_name localhost;
+    server_name ${WEB_FQDN};
 
     ssl_certificate     /etc/nginx/certs/tls.crt;
     ssl_certificate_key /etc/nginx/certs/tls.key;
@@ -19,7 +19,7 @@ server {
 
 server {
     listen 80;
-    server_name localhost;
+    server_name ${WEB_FQDN};
 
-    return 301 https://$host$request_uri;
+    return 301 https://${WEB_FQDN}$request_uri;
 }

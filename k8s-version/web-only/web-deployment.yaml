@@ -1,0 +1,35 @@
+# web-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-tier
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      tier: web
+  template:
+    metadata:
+      labels:
+        tier: web
+    spec:
+      volumes:
+        - name: ssl-certs
+          secret:
+            secretName: web-ssl-secret
+      containers:
+        - name: web
+          image: localhost:32000/hol-3-tier-web:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 80
+            - name: https
+              containerPort: 443
+          volumeMounts:
+            - name: ssl-certs
+              mountPath: /etc/nginx/certs
+              readOnly: true
+          env:
+            - name: WEB_FQDN
+              value: "web.lab"
